@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hybrid Representation of Realistic Human Avatars — Thesis Diary</title>
+  <meta name="description" content="Bachelor thesis diary — Hybrid Representation of Realistic Human Avatars (FMFI UK)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__left">
+          <h1>Hybrid Representation of Realistic Human Avatars</h1>
+          <p class="lead">
+            Combining a controllable parametric mesh (e.g., SMPL) with neural rendering
+            (3D Gaussian Splatting / NeRF) to achieve realistic, editable human avatars.
+          </p>
+
+          <div class="meta">
+            <div class="meta__item">
+              <div class="k">Student</div>
+              <div class="v">Palina Charnyshova</div>
+            </div>
+            <div class="meta__item">
+              <div class="k">Supervisor</div>
+              <div class="v">Mgr. Martin Halaj</div>
+            </div>
+            <div class="meta__item">
+              <div class="k">Consultant</div>
+              <div class="v">doc. RNDr. Martin Madaras, PhD.</div>
+            </div>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#done">View progress</a>
+            <a class="btn btn--ghost" href="#materials">Materials</a>
+          </div>
+        </div>
+
+        <aside class="hero__right">
+          <div class="card">
+            <div class="card__title"></div>
+
+            <ul class="facts">
+              <li><span class="dot"></span><b>Topic:</b> hybrid mesh + neural rendering</li>
+              <li><span class="dot"></span><b>Core methods:</b> 3DGS / NeRF</li>
+              <li><span class="dot"></span><b>Data need:</b> multi-view human photos (100+ frames)</li>
+              <li><span class="dot"></span><b>Goal:</b> realistic + editable avatar pipeline</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <div class="mini">
+              <div class="mini__k">Last update</div>
+              <div class="mini__v">03.03.2026</div>
+              <div class="mini__k">Status</div>
+              <div class="mini__v">Setup + literature + dataset search</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="hero__bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- INTRO -->
+    <section id="intro" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Introduction</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <h3>Problem</h3>
+            <p>
+              Mesh-only avatars are easy to control but often lack photorealistic detail.
+              Pure neural methods can look great, but are harder to edit and animate.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Idea</h3>
+            <p>
+              Use a parametric human mesh for structure/pose control and a neural representation
+              (e.g., Gaussians) to capture appearance. Compare quality, speed, and practicality.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONE -->
+    <section id="done" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>What I have done so far</h2>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <h3>Related work</h3>
+            <ul class="list">
+              <li>Read mesh-embedded Gaussian Splatting papers.</li>
+              <li>Collected notes on hybrid representations.</li>
+              <li>Drafted comparison criteria (quality / editability / runtime).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Environment</h3>
+            <ul class="list">
+              <li>Ubuntu setup for 3DGS workflows.</li>
+              <li>Baseline runs to validate pipeline steps.</li>
+              <li>Identified GPU constraints and expected training time.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Data</h3>
+            <ul class="list">
+              <li>Started searching multi-view human datasets.</li>
+              <li>Defined minimum requirements (many frames, consistent subject).</li>
+              <li>Drafted preprocessing checklist.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div class="callout__title">Progress log</div>
+          <div class="callout__body">
+            <div class="log">
+                <div class="log__item">
+                <div class="log__date">Winter semester 2025/2026</div>
+                <ul class="list">
+                    <li>Defined the thesis scope and goals.</li>
+                    <li>Reviewed baseline approaches (SMPL vs NeRF/3DGS) and collected key references.</li>
+                    <li>Identified constraints: multi-view human data (100+ frames) and available compute.</li>
+                    <li>Drafted the implementation/evaluation plan (baseline 3DGS → hybrid → comparison).</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 1 · 16.02.2026 – 22.02.2026</div>
+                <ul class="list">
+                    <li>Set up Ubuntu for 3DGS.</li>
+                    <li>Installed CUDA + conda/PyTorch and verified GPU.</li>
+                    <li>Built the 3DGS project and ran a small end-to-end sanity check.</li>
+                    <li>Wrote down the final working setup steps.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 2 · 23.02.2026 – 01.03.2026</div>
+                <ul class="list">
+                    <li>Searched for multi-view human datasets (100+ frames).</li>
+                    <li>Compared options (views, calibration, license, download).</li>
+                    <li>Outlined preprocessing: frames → COLMAP/cameras → training structure.</li>
+                    <li>Validated the pipeline on a small subset.</li>
+                </ul>
+                </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+   <!-- NEXT -->
+    <section id="plan" class="section">
+    <div class="container">
+        <div class="section__head">
+        <h2>Next steps</h2>
+        <p class="muted">Pipeline-focused plan for the next iteration.</p>
+        </div>
+
+        <article class="card">
+        <h3>Pipeline</h3>
+
+        <ol class="list list--ordered">
+            <li><b>Dataset finalization:</b> choose a multi-view human sequence (100+ frames), check license and consistency.</li>
+            <li><b>Preprocessing:</b> frame extraction → COLMAP/camera parameters (if missing) → organize training folder structure.</li>
+            <li><b>Baseline training:</b> train a standard 3DGS model and render validation views.</li>
+            <li><b>Hybrid step:</b> integrate/align with a parametric mesh (SMPL/SMPL-like) and test constraints.</li>
+            <li><b>Evaluation & comparison:</b> compare baseline vs hybrid (visual quality, stability, runtime, memory, editability).</li>
+        </ol>
+
+        <div class="divider"></div>
+
+        <p class="muted small" style="margin:0;">
+            <b>Evaluation checklist:</b> sharpness/artifacts · flicker across views · FPS & memory · behavior under pose edits
+        </p>
+        </article>
+    </div>
+    </section>
+
+    <!-- MATERIALS -->
+    <section id="materials" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Materials</h2>
+          <p class="muted">Thesis materials and key papers (with links).</p>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <h3>Core papers</h3>
+            <ul class="links">
+              <li>
+                <a href="https://arxiv.org/abs/2403.05087" target="_blank" rel="noopener">
+                  SplattingAvatar
+                </a>
+                <span class="hint">Mesh-embedded Gaussian Splatting for avatars</span>
+              </li>
+              <li>
+                <a href="https://arxiv.org/pdf/2405.17811" target="_blank" rel="noopener">
+                  Mani-GS
+                </a>
+                <span class="hint">Gaussian splatting manipulation with mesh</span>
+              </li>
+              <li>
+                <a href="https://yihua7.github.io/NeRF-Texture-web/" target="_blank" rel="noopener">
+                  NeRF-Texture
+                </a>
+                <span class="hint">Texture synthesis with NeRF</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="muted">© 2026 Palina Charnyshova · FMFI UK</div>
+        
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
