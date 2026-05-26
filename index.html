@@ -20,8 +20,8 @@
         <div class="hero__left">
           <h1>Hybrid Representation of Realistic Human Avatars</h1>
           <p class="lead">
-            Combining a controllable parametric mesh (e.g., SMPL) with neural rendering
-            (3D Gaussian Splatting / NeRF) to achieve realistic, editable human avatars.
+            Practical pipeline for editing realistic Gaussian-based human avatars:
+            garment segmentation, Texture-GS retexturing, alignment and final compositing.
           </p>
 
           <div class="meta">
@@ -42,6 +42,7 @@
           <div class="hero__cta">
             <a class="btn btn--primary" href="#done">View progress</a>
             <a class="btn btn--ghost" href="#materials">Materials</a>
+            <a class="btn btn--ghost" href="https://github.com/apolinnach/Hybrid-Representation-of-Realistic-Human-Avatars" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
 
@@ -50,19 +51,19 @@
             <div class="card__title"></div>
 
             <ul class="facts">
-              <li><span class="dot"></span><b>Topic:</b> hybrid mesh + neural rendering</li>
-              <li><span class="dot"></span><b>Core methods:</b> 3DGS / NeRF</li>
-              <li><span class="dot"></span><b>Data need:</b> multi-view human photos (100+ frames)</li>
-              <li><span class="dot"></span><b>Goal:</b> realistic + editable avatar pipeline</li>
+              <li><span class="dot"></span><b>Topic:</b> hybrid Gaussian-based human avatars</li>
+              <li><span class="dot"></span><b>Core methods:</b> SplattingAvatar / Texture-GS</li>
+              <li><span class="dot"></span><b>Input:</b> prepared subject data + PNG texture</li>
+              <li><span class="dot"></span><b>Goal:</b> upper-clothing retexturing pipeline</li>
             </ul>
 
             <div class="divider"></div>
 
             <div class="mini">
               <div class="mini__k">Last update</div>
-              <div class="mini__v">03.03.2026</div>
+              <div class="mini__v">26.05.2026</div>
               <div class="mini__k">Status</div>
-              <div class="mini__v">Setup + literature + dataset search</div>
+              <div class="mini__v">Final pipeline, GUI, thesis text and presentation</div>
             </div>
           </div>
         </aside>
@@ -81,16 +82,18 @@
           <article class="card">
             <h3>Problem</h3>
             <p>
-              Mesh-only avatars are easy to control but often lack photorealistic detail.
-              Pure neural methods can look great, but are harder to edit and animate.
+              Realistic Gaussian-based avatars can produce detailed human renderings, but
+              the trained representation is difficult to edit directly. In particular, changing
+              clothing appearance is not as straightforward as replacing a UV texture on a mesh.
             </p>
           </article>
 
           <article class="card">
             <h3>Idea</h3>
             <p>
-              Use a parametric human mesh for structure/pose control and a neural representation
-              (e.g., Gaussians) to capture appearance. Compare quality, speed, and practicality.
+              Use upper-clothing retexturing as a concrete editing task. The pipeline combines
+              prepared avatar artifacts, garment segmentation, Texture-GS rendering, frame alignment
+              and final compositing.
             </p>
           </article>
         </div>
@@ -111,30 +114,140 @@
                 <div class="log__item">
                 <div class="log__date">Winter semester 2025/2026</div>
                 <ul class="list">
-                    <li>Defined the thesis scope and goals.</li>
-                    <li>Reviewed baseline approaches (SMPL vs NeRF/3DGS) and collected key references.</li>
-                    <li>Identified constraints: multi-view human data (100+ frames) and available compute.</li>
-                    <li>Drafted the implementation/evaluation plan (baseline 3DGS → hybrid → comparison).</li>
+                    <li>Defined the thesis topic and the initial goal: hybrid representation of realistic human avatars.</li>
+                    <li>Reviewed baseline approaches for human avatars, including mesh-based methods, NeRF-like methods and 3D Gaussian Splatting.</li>
+                    <li>Identified the main practical problem: realistic avatars are difficult to edit after training.</li>
+                    <li>Prepared the first implementation and evaluation plan for avatar reconstruction and appearance editing.</li>
                 </ul>
                 </div>
 
                 <div class="log__item">
                 <div class="log__date">Week 1 · 16.02.2026 – 22.02.2026</div>
                 <ul class="list">
-                    <li>Set up Ubuntu for 3DGS.</li>
-                    <li>Installed CUDA + conda/PyTorch and verified GPU.</li>
-                    <li>Built the 3DGS project and ran a small end-to-end sanity check.</li>
-                    <li>Wrote down the final working setup steps.</li>
+                    <li>Set up the Linux development environment for 3DGS/SplattingAvatar experiments.</li>
+                    <li>Installed CUDA, Conda and PyTorch dependencies and verified GPU execution.</li>
+                    <li>Collected the first project repositories and checked their build requirements.</li>
+                    <li>Documented the working setup steps and initial problems.</li>
                 </ul>
                 </div>
 
                 <div class="log__item">
                 <div class="log__date">Week 2 · 23.02.2026 – 01.03.2026</div>
                 <ul class="list">
-                    <li>Searched for multi-view human datasets (100+ frames).</li>
-                    <li>Compared options (views, calibration, license, download).</li>
-                    <li>Outlined preprocessing: frames → COLMAP/cameras → training structure.</li>
-                    <li>Validated the pipeline on a small subset.</li>
+                    <li>Researched available human avatar datasets and selected PeopleSnapshot-style data as the main practical input format.</li>
+                    <li>Compared input requirements: frames, masks, camera/pose information and training metadata.</li>
+                    <li>Prepared the first dataset folders and checked the expected structure for avatar training and rendering.</li>
+                    <li>Updated the thesis plan according to the available data and compute constraints.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 3 · 02.03.2026 – 08.03.2026</div>
+                <ul class="list">
+                    <li>Studied the SplattingAvatar pipeline and its representation of human avatars.</li>
+                    <li>Tested loading prepared avatar data and inspected generated checkpoints and point cloud files.</li>
+                    <li>Reviewed how avatar frames and camera views are used during rendering.</li>
+                    <li>Started notes for the background and related work chapters.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 4 · 09.03.2026 – 15.03.2026</div>
+                <ul class="list">
+                    <li>Ran initial rendering experiments with prepared avatar subjects.</li>
+                    <li>Compared full avatar renders, orbit/base frames and intermediate outputs.</li>
+                    <li>Investigated how clothing regions can be isolated from the avatar representation.</li>
+                    <li>Prepared the first diagrams describing the planned multi-stage pipeline.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 5 · 16.03.2026 – 22.03.2026</div>
+                <ul class="list">
+                    <li>Tested human parsing / segmentation outputs for separating the upper-clothing region.</li>
+                    <li>Generated preliminary clothing masks and checked them visually on selected frames.</li>
+                    <li>Identified segmentation quality as an important factor for the final retexturing quality.</li>
+                    <li>Updated the experimental design to include a dedicated garment segmentation stage.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 6 · 23.03.2026 – 29.03.2026</div>
+                <ul class="list">
+                    <li>Explored direct color and texture edits on the upper-clothing region.</li>
+                    <li>Tested simple recoloring and mask-based compositing approaches.</li>
+                    <li>Observed that direct image-space editing is not sufficient for stable multi-view retexturing.</li>
+                    <li>Refined the research goal towards a practical garment-specific retexturing pipeline.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 7 · 30.03.2026 – 05.04.2026</div>
+                <ul class="list">
+                    <li>Studied Texture-GS and its use of learned texture space for Gaussian-based rendering.</li>
+                    <li>Compared classical mesh UV texturing with learned texture mapping in Gaussian representations.</li>
+                    <li>Started integrating Texture-GS ideas into the garment retexturing workflow.</li>
+                    <li>Documented the limitation that the learned texture space is not a clean semantic UV map.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 8 · 06.04.2026 – 12.04.2026</div>
+                <ul class="list">
+                    <li>Prepared garment supervision data from clothing masks and avatar frames.</li>
+                    <li>Created intermediate outputs for debugging: masks, previews and garment-only images.</li>
+                    <li>Tested the first garment-layer rendering experiments.</li>
+                    <li>Started connecting Stage 02 outputs with the Texture-GS rendering stage.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 9 · 13.04.2026 – 19.04.2026</div>
+                <ul class="list">
+                    <li>Implemented texture preparation from a user PNG image to the cubemap layout expected by the renderer.</li>
+                    <li>Tested simple color patches, repeated fabric patterns and image-based textures.</li>
+                    <li>Compared how different texture types behave on the garment layer.</li>
+                    <li>Concluded that repeated fabric-like patterns are more stable than large logos or photos.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 10 · 20.04.2026 – 26.04.2026</div>
+                <ul class="list">
+                    <li>Implemented the final render/composite script for combining the full avatar frame with the textured garment render.</li>
+                    <li>Added saving of debug intermediates: full RGB frame, garment RGB, garment alpha and segmentation mask.</li>
+                    <li>Investigated alignment problems between the garment render and the base avatar frame.</li>
+                    <li>Started tuning alpha parameters for cleaner garment compositing.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 11 · 27.04.2026 – 03.05.2026</div>
+                <ul class="list">
+                    <li>Added frame normalization to handle different render resolutions between the full avatar and garment layer.</li>
+                    <li>Implemented bounding-box-based alignment between garment alpha and segmentation mask.</li>
+                    <li>Improved the final composite by resizing and warping the garment render before blending.</li>
+                    <li>Collected before/after examples for evaluation.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 12 · 04.05.2026 – 10.05.2026</div>
+                <ul class="list">
+                    <li>Connected the individual scripts into a single end-to-end pipeline.</li>
+                    <li>Standardized input arguments: subject data, subject name, gender, clothing part, texture and output directory.</li>
+                    <li>Added output folders for final frames, debug intermediates, texture preparation files and logs.</li>
+                    <li>Tested full pipeline runs on prepared subjects.</li>
+                </ul>
+                </div>
+
+                <div class="log__item">
+                <div class="log__date">Week 13 · 11.05.2026 – 17.05.2026</div>
+                <ul class="list">
+                    <li>Continued writing the thesis text and organized the main chapters.</li>
+                    <li>Described the three-stage pipeline: avatar preparation, garment segmentation and final retexturing.</li>
+                    <li>Prepared and inserted draft figures for the pipeline overview and individual stages.</li>
+                    <li>Revised the implementation chapter to match the current code structure and experimental workflow.</li>
                 </ul>
                 </div>
             </div>
@@ -149,24 +262,24 @@
     <div class="container">
         <div class="section__head">
         <h2>Next steps</h2>
-        <p class="muted">Pipeline-focused plan for the next iteration.</p>
+        <p class="muted">Final thesis and defense preparation.</p>
         </div>
 
         <article class="card">
-        <h3>Pipeline</h3>
+        <h3>Finalization</h3>
 
         <ol class="list list--ordered">
-            <li><b>Dataset finalization:</b> choose a multi-view human sequence (100+ frames), check license and consistency.</li>
-            <li><b>Preprocessing:</b> frame extraction → COLMAP/camera parameters (if missing) → organize training folder structure.</li>
-            <li><b>Baseline training:</b> train a standard 3DGS model and render validation views.</li>
-            <li><b>Hybrid step:</b> integrate/align with a parametric mesh (SMPL/SMPL-like) and test constraints.</li>
-            <li><b>Evaluation & comparison:</b> compare baseline vs hybrid (visual quality, stability, runtime, memory, editability).</li>
+            <li><b>Thesis text:</b> finish the implementation, results, limitations and conclusion chapters.</li>
+            <li><b>Figures:</b> insert final pipeline diagrams, segmentation examples, GUI screenshot and result images.</li>
+            <li><b>Demo:</b> verify one stable end-to-end run and keep the output folder for presentation.</li>
+            <li><b>Code cleanup:</b> keep the main pipeline, GUI, texture preparation and render/composite scripts readable.</li>
+            <li><b>Defense preparation:</b> prepare a short explanation of Texture-GS, orbit frames, masks, alpha parameters and limitations.</li>
         </ol>
 
         <div class="divider"></div>
 
         <p class="muted small" style="margin:0;">
-            <b>Evaluation checklist:</b> sharpness/artifacts · flicker across views · FPS & memory · behavior under pose edits
+            <b>Current focus:</b> final thesis submission · presentation slides · reproducible demo outputs
         </p>
         </article>
     </div>
@@ -184,6 +297,12 @@
           <article class="card">
             <h3>Core papers</h3>
             <ul class="links">
+              <li>
+                <a href="https://github.com/apolinnach/Hybrid-Representation-of-Realistic-Human-Avatars" target="_blank" rel="noopener">
+                  GitHub repository
+                </a>
+                <span class="hint">Implementation of the thesis pipeline and GUI</span>
+              </li>
               <li>
                 <a href="https://arxiv.org/abs/2403.05087" target="_blank" rel="noopener">
                   SplattingAvatar
